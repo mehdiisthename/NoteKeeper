@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <h1>Notes</h1>
+    <div class="row">
+        {% for note in notes %}
+        {% set note_id = note.keys()|list|first %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ note[note_id]['title'] }}</h5>
+                    <a href="/note/{{ note_id }}" class="btn btn-primary">Show</a>
+                    <a href="/edit/{{ note_id }}" class="btn btn-secondary">Edit</a>
+                    <form action="/delete/{{ note_id }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
